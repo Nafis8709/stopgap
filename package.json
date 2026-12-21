@@ -1,0 +1,21 @@
+{
+  "name": "stopgap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds temporary fixes that were never removed, and warns when they combine.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "npm --prefix static/app run build",
+    "dev": "npm --prefix static/app run dev",
+    "lint:forge": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "@forge/cli": "^16.2.0"
+  }
+}

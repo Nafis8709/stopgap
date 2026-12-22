@@ -72,3 +72,7 @@ npm run dev
 | `src/adapters.js` | Jira, Confluence and storage calls |
 | `static/app/src` | The interface |
 | `static/app/dev` | Stand-ins for the local preview, never deployed |
+
+## License
+
+[MIT](LICENSE)

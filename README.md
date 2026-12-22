@@ -13,7 +13,7 @@ Stopgap flags items for people to check. It never shows that a plant is safe, an
 
 ## Try it (for judges)
 
-[Watch the two-minute video](https://youtu.be/utsAI9aWPxU).
+[Watch the two-minute video](https://youtu.be/nGlpFnBvHUA).
 
 You need to be a Jira admin on the test site, with one project that has no required custom fields.
 
@@ -28,7 +28,7 @@ You need to be a Jira admin on the test site, with one project that has no requi
 9. To clean up, open **Setup** and select **Delete sample data**.
 
 **Optional:**
-- **Rovo:** open the Stopgap agent and ask "What should I know before my shift?". The rest of the app works without Rovo.
+- **Rovo:** select **Ask Rovo**, choose the Stopgap agent, and ask "What should I know before my shift?" or "Is R-201 safe to start up?". The rest of the app works without Rovo.
 - **Confluence:** connect Stopgap to Confluence, then publish from **Shift briefing**.
 - **Your own tickets:** select **Scan Jira**.
 

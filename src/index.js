@@ -27,7 +27,8 @@ CALLS.forEach((name) => definitions.define(name, async ({ payload, context }) =>
 export const resolver = definitions.getDefinitions();
 
 export async function daily() {
-  await createService({ store, jira: makeJira('app'), confluence: null, privacy, me: { accountId: null, displayName: 'Stopgap' } }).daily();
+  const done = await createService({ store, jira: makeJira('app'), confluence: null, privacy, me: { accountId: null, displayName: 'Stopgap' } }).daily();
+  console.info(`daily check: ${done.tickets} tickets read, ${done.people} accounts checked, ${done.notified} owners told`);
 }
 
 export async function listTemporaryChanges(payload) {

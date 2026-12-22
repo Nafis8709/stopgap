@@ -316,7 +316,7 @@ export function createService({ store, jira, confluence, privacy, me, now = () =
     const items = await allItems();
     const idsIn = (i) => [i.owner?.accountId, i.pending?.by?.accountId, ...(i.history || []).map((h) => h.byId)].filter((id) => id && id !== 'sample');
     const ids = [...new Set(items.flatMap(idsIn))];
-    if (!ids.length) return;
+    if (!ids.length) return 0;
     const checked = (await store.get('people')) || {};
     const at = now().toISOString();
     const updates = await privacy.report(ids.map((accountId) => ({ accountId, updatedAt: checked[accountId] || at })));
@@ -328,21 +328,25 @@ export function createService({ store, jira, confluence, privacy, me, now = () =
       await store.set(keyOf(item.id), { ...item, rev: (item.rev || 0) + 1, owner: fix(item.owner), pending: item.pending ? { ...item.pending, by: fix(item.pending.by) } : null, history });
     }
     await store.set('people', Object.fromEntries(ids.filter((id) => names.get(id) !== null).map((id) => [id, names.has(id) ? at : checked[id] || at])));
+    return ids.length;
   }
 
   async function daily() {
-    if (privacy) try { await refreshPeople(); } catch (e) { console.error(`Could not refresh names: ${e.message}`); }
+    const done = { tickets: 0, people: 0, notified: 0 };
+    if (privacy) try { done.people = await refreshPeople(); } catch (e) { console.error(`Could not refresh names: ${e.message}`); }
     let token = null;
     let pages = 0;
-    do { const r = await scanPage({ token }); token = r.next; pages += 1; } while (token && pages < 40);
+    do { const r = await scanPage({ token }); token = r.next; pages += 1; done.tickets += r.checked; } while (token && pages < 40);
     for (const item of await allItems()) {
       if (item.sample || timing(item, today()).state !== 'overdue' || item.notifiedFor === item.expiresAt) continue;
       try {
         await jira.comment(item.id, `Stopgap: the temporary change on ${item.equipment} passed its end date (${item.expiresAt}). Remove it, ask for an extension, or ask to make it permanent.`, item.owner);
         const latest = await store.get(keyOf(item.id));
         await store.set(keyOf(item.id), { ...latest, notifiedFor: item.expiresAt });
+        done.notified += 1;
       } catch (e) { console.error(`Could not notify for item ${item.id}: ${e.message}`); }
     }
+    return done;
   }
 
   /** Compact, permission-filtered view for the Rovo agent. */

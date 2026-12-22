@@ -7,7 +7,7 @@ Check every claim below against the deployed app before you submit.
 
 ## Links to paste
 
-**Video:** https://youtu.be/utsAI9aWPxU
+**Video:** https://youtu.be/nGlpFnBvHUA
 
 **Installation link:**
 
@@ -43,7 +43,7 @@ Shift supervisors, maintenance planners and process safety engineers at plants t
 
 - A Forge app with a Jira page, a panel on each ticket, a daily check and Forge storage
 - Jira search, permissions, comments and tickets
-- A Rovo agent and action that answer "What should I know before my shift?" using only what the person is allowed to see
+- A Rovo agent and action that answer "What should I know before my shift?" using only what the person is allowed to see. Ask it whether a unit is safe to start and it says it cannot tell you, then lists what is recorded and who to ask
 - A shift briefing that can be published to Confluence
 
 **What is different**
@@ -52,11 +52,11 @@ Industrial change-management software tracks the changes people declare. Stopgap
 
 **Limits**
 
-The combination rules are a starting point and have not been validated by a safety engineer. The scan reads English only. The Rovo agent is built but has not been tested on a live site with Rovo. Stopgap flags items for people to check, and never says a plant is safe.
+The combination rules are a starting point and have not been validated by a safety engineer. The scan reads English only. Stopgap flags items for people to check, and never says a plant is safe.
 
 ## Video narration
 
-Recorded on a real Jira site with sample data. The voice is AI-generated.
+Recorded on real Jira sites with sample data. The voice is AI-generated.
 
 Every item on this screen was supposed to be temporary.
 
@@ -71,6 +71,8 @@ On its own, a silenced alarm might be fine for a week. But a different ticket sa
 A person makes the call. I confirm it's still in place, with an owner and an end date.
 
 And on the plant map, the reactor turns critical. Two separate decisions, in two separate tickets, now side by side.
+
+You can also just ask Rovo. Is this reactor safe to start? The agent won't guess. It says it can't tell you that, then lists the critical combination, and the tickets behind it.
 
 Temporary changes run out. Asking for more time needs a reason, and a second person has to approve it.
 
@@ -92,8 +94,8 @@ Stopgap. Find the temporary fixes nobody removed.
 ## Before you submit
 
 - [x] The app is deployed to production, and the installation page opens
-- [ ] The installation link works on a second, clean site
-- [ ] All the judge steps in README.md work on that second site
+- [x] The installation link works on a second, clean site
+- [x] The judge steps in README.md work: install to ticket panel and Rovo on the second site, sample deletion and Confluence on the first
 - [x] The video is public on YouTube and under 5 minutes
 - [ ] The category and bonus prize are selected
 - [ ] The Forge developer space has no billing notice that could stop the app in January

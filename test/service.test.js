@@ -158,8 +158,8 @@ test('owners are told once when a real item passes its end date', async () => {
   await s.scanPage();
   await s.confirm({ id, type: 'containment', equipment: 'P-900', owner, expiresAt: '2026-12-21' });
   clock = new Date('2026-12-23T00:00:00Z');
-  await s.daily();
-  await s.daily();
+  assert.equal((await s.daily()).notified, 1);
+  assert.equal((await s.daily()).notified, 0);
   assert.equal(f.state.comments.filter((c) => c.text.includes('passed its end date')).length, 1);
 });
 
@@ -173,7 +173,7 @@ test('a closed account is erased from every record, and a renamed one is updated
   await s.scanPage();
   await s.confirm({ id, type: 'containment', equipment: 'P-900', owner, expiresAt: '2026-12-30' });
   answer = [{ accountId: 'u2', status: 'updated' }, { accountId: 'u1', status: 'closed' }];
-  await s.daily();
+  assert.equal((await s.daily()).people, 2);
   assert.deepEqual(asked.map((a) => a.accountId).sort(), ['u1', 'u2']);
   const kept = JSON.stringify([...f.data]);
   assert.ok(!kept.includes('Alex Morgan') && !kept.includes('"u1"'));

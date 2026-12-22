@@ -310,7 +310,6 @@ export function createService({ store, jira, confluence, privacy, me, now = () =
     return { url: await confluence.createPage(String(spaceId), `Shift briefing ${now().toISOString().slice(0, 19).replace('T', ' ')} UTC`, briefingHtml(state)) };
   }
 
-  /** Daily, as the app: look for new candidates and tell owners once when an end date passes. */
   /** Names are kept with account ids, so Atlassian must be asked whether an account was closed or renamed. */
   async function refreshPeople() {
     const items = await allItems();
@@ -331,6 +330,7 @@ export function createService({ store, jira, confluence, privacy, me, now = () =
     return ids.length;
   }
 
+  /** Daily, as the app: look for new candidates and tell owners once when an end date passes. */
   async function daily() {
     const done = { tickets: 0, people: 0, notified: 0 };
     if (privacy) try { done.people = await refreshPeople(); } catch (e) { console.error(`Could not refresh names: ${e.message}`); }

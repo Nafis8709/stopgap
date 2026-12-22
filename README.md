@@ -50,7 +50,7 @@ A change past its end date raises the level by one. Connected equipment counts o
 
 ## Privacy
 
-- All data stays in Jira and Forge storage. The app calls no outside service.
+- All data stays in Jira and Forge storage, plus Confluence if someone publishes a briefing. The app calls no outside service.
 - People see only the tickets Jira lets them open. If a restricted ticket is part of a warning, they see the equipment and type of change, but not the ticket.
 - Deciding on an item needs edit permission on its ticket. Setup needs Jira admin.
 

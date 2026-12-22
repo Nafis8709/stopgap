@@ -113,6 +113,7 @@ aside { display: grid; gap: 12px; }
 .unit.selected .symbol > :first-child, .unit:focus-visible .symbol > :first-child { stroke-width: 5; }
 #tape rect { fill: var(--red-line); }
 .tape { fill: url(#tape); opacity: 0.3; }
+.label-back { fill: var(--sunken); }
 .tag-name, .tag-desc { paint-order: stroke; stroke: var(--sunken); stroke-width: 5px; stroke-linejoin: round; }
 .tag-name { font-size: 15px; font-weight: 600; fill: var(--text); }
 .tag-desc { font-size: 12px; fill: var(--muted); }
@@ -164,7 +165,7 @@ input:not([type="checkbox"]), select, textarea { width: 100%; min-height: 34px; 
 .filters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
 .filters button { padding: 5px 12px; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--muted); }
 .filters button[aria-pressed="true"] { border-color: var(--line); background: var(--sunken); color: var(--text); font-weight: 600; }
-.scroll { overflow-x: auto; }
+.scroll { position: relative; overflow-x: auto; }
 table { width: 100%; min-width: 820px; border-collapse: collapse; }
 th { text-align: left; font-size: 12px; color: var(--muted); }
 th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }

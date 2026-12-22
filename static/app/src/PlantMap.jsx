@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { count } from '../../../src/briefing.js';
 
 // Outlines follow the symbols used on plant drawings, so engineers can read them at a glance.
 const SHAPES = {
@@ -11,6 +12,7 @@ const SHAPES = {
   unit: { w: 62, h: 50, draw: () => <rect x="-31" y="-25" width="62" height="50" rx="4" /> },
 };
 const shape = (e) => SHAPES[e.kind] || SHAPES.unit;
+const labelWidth = (e) => Math.max(e.tag.length * 9, (e.name || '').length * 6.5) + 6;
 
 export default function PlantMap({ plant, status, items, combos, selected, focus, onSelect, arranging, onMove }) {
   const svg = useRef(null);
@@ -47,7 +49,7 @@ export default function PlantMap({ plant, status, items, combos, selected, focus
         const st = status[e.tag];
         const tags = items.filter((i) => i.status === 'active' && i.equipment === e.tag);
         const dim = focus && !focus.includes(e.tag);
-        const label = `${e.tag}${e.name ? `, ${e.name}` : ''}. ${tags.length} temporary changes.${st?.level ? ` ${st.level} combination.` : ''}`;
+        const label = `${e.tag}${e.name ? `, ${e.name}` : ''}. ${count(tags.length, 'temporary change')}.${st?.level ? ` ${st.level} combination.` : ''}`;
         return (
           <g key={e.tag} transform={`translate(${e.x} ${e.y})`} className={`unit ${st?.level || ''} ${selected === e.tag ? 'selected' : ''} ${dim ? 'dim' : ''}`}
             role="button" tabIndex={0} aria-label={label} aria-pressed={selected === e.tag}
@@ -60,6 +62,8 @@ export default function PlantMap({ plant, status, items, combos, selected, focus
             onPointerDown={(ev) => { if (arranging) { ev.preventDefault(); svg.current.setPointerCapture(ev.pointerId); setHeld(box); setDrag(e.tag); } }}>
             {st?.level === 'critical' && <rect className="tape" x={-g.w / 2 - 13} y={-g.h / 2 - 13} width={g.w + 26} height={g.h + 26} rx="8" />}
             <g className="symbol">{g.draw()}</g>
+            {/* Keeps pipes from running through the label. */}
+            <rect className="label-back" x={-labelWidth(e) / 2} y={g.h / 2 + 8} width={labelWidth(e)} height={e.name ? 34 : 19} />
             <text className="tag-name" y={g.h / 2 + 22} textAnchor="middle">{e.tag}</text>
             {e.name && <text className="tag-desc" y={g.h / 2 + 37} textAnchor="middle">{e.name}</text>}
             {tags.map((i, n) => (

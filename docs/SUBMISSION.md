@@ -1,9 +1,9 @@
 # Devpost submission
 
+**Submitted December 22, 2026:** https://devpost.com/software/stopgap-aldfgw
+
 **Category:** Apps for Specialized Industries
 **Bonus prize:** Best Agents (the app includes a `rovo:agent` module and an action)
-
-Check every claim below against the deployed app before you submit.
 
 ## Links to paste
 
@@ -19,7 +19,7 @@ https://developer.atlassian.com/console/install/bfa0e99a-e618-489f-8d84-3726313f
 
 ## Tagline
 
-Every item on this screen was supposed to be temporary.
+Finds the temporary fixes nobody removed from an industrial plant, and warns when two of them are dangerous together. A Forge app for Jira, with a Rovo agent.
 
 ## Description
 
@@ -43,7 +43,7 @@ Shift supervisors, maintenance planners and process safety engineers at plants t
 
 - A Forge app with a Jira page, a panel on each ticket, a daily check and Forge storage
 - Jira search, permissions, comments and tickets
-- A Rovo agent and action that answer "What should I know before my shift?" using only what the person is allowed to see. Ask it whether a unit is safe to start and it says it cannot tell you, then lists what is recorded and who to ask
+- A Rovo agent and action that answer "What should I know before my shift?" using only what the person is allowed to see. It is told never to call a unit safe. Ask whether one is safe to start, and it lists what is recorded and suggests who to ask
 - A shift briefing that can be published to Confluence
 
 **What is different**
@@ -91,12 +91,12 @@ Stopgap. Find the temporary fixes nobody removed.
 - Flixborough: https://www.aiche.org/sites/default/files/2012-10-Beacon-English.pdf
 - US rule, 29 CFR 1910.119(l)(2)(iv): https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119
 
-## Before you submit
+## Checklist
 
 - [x] The app is deployed to production, and the installation page opens
 - [x] The installation link works on a second, clean site
 - [x] The judge steps in README.md work: install to ticket panel and Rovo on the second site, sample deletion and Confluence on the first
 - [x] The video is public on YouTube and under 5 minutes
-- [ ] The category and bonus prize are selected
-- [ ] The Forge developer space has no billing notice that could stop the app in January
-- [ ] Submitted before Tuesday, December 22, 12:00 pm Pacific (20:00 UTC)
+- [x] The category and bonus prize are selected
+- [ ] Decide on the "Add payment details" notice in the Forge developer space before judging starts on January 5
+- [x] Submitted before Tuesday, December 22, 12:00 pm Pacific (20:00 UTC)

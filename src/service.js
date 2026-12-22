@@ -13,7 +13,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const TAG = /^[A-Z]{1,4}-\d{2,4}[A-Z]?$/;
 const clean = (v, max = 500) => String(v ?? '').trim().slice(0, max);
 
-export function createService({ store, jira, confluence, me, now = () => new Date() }) {
+export function createService({ store, jira, confluence, privacy, me, now = () => new Date() }) {
   const today = () => now().toISOString().slice(0, 10);
   const settings = async () => ({ ...DEFAULTS, ...(await store.get('settings')) });
   const plant = async () => (await store.get('plant')) || { equipment: [], links: [] };
@@ -45,7 +45,7 @@ export function createService({ store, jira, confluence, me, now = () => new Dat
     const next = {
       ...item,
       rev: (item.rev || 0) + 1,
-      history: [...(item.history || []), { at: now().toISOString(), by: me.displayName, action, note }].slice(-50),
+      history: [...(item.history || []), { at: now().toISOString(), by: me.displayName, byId: me.accountId, action, note }].slice(-50),
     };
     await store.set(keyOf(item.id), next);
     return next;
@@ -133,7 +133,7 @@ export function createService({ store, jira, confluence, me, now = () => new Dat
     if (item) { if (item.equipment) await addTags([item.equipment]); return { ids: [issue.id] }; }
     await save({
       id: issue.id, status: 'candidate', manual: true, type: 'bypass', equipment: null, score: 60, confidence: 'medium',
-      reasons: [`Added by ${me.displayName}`], evidence: null, installedAt: (issue.created || '').slice(0, 10), installedFrom: 'created',
+      reasons: ['Added by hand'], evidence: null, installedAt: (issue.created || '').slice(0, 10), installedFrom: 'created',
       owner: issue.assignee || issue.reporter || null, expiresAt: null, pending: null,
     }, 'Added from the ticket');
     return { ids: [issue.id] };
@@ -311,7 +311,27 @@ export function createService({ store, jira, confluence, me, now = () => new Dat
   }
 
   /** Daily, as the app: look for new candidates and tell owners once when an end date passes. */
+  /** Names are kept with account ids, so Atlassian must be asked whether an account was closed or renamed. */
+  async function refreshPeople() {
+    const items = await allItems();
+    const idsIn = (i) => [i.owner?.accountId, i.pending?.by?.accountId, ...(i.history || []).map((h) => h.byId)].filter((id) => id && id !== 'sample');
+    const ids = [...new Set(items.flatMap(idsIn))];
+    if (!ids.length) return;
+    const checked = (await store.get('people')) || {};
+    const at = now().toISOString();
+    const updates = await privacy.report(ids.map((accountId) => ({ accountId, updatedAt: checked[accountId] || at })));
+    const names = new Map();
+    for (const u of updates) names.set(u.accountId, u.status === 'closed' ? null : await privacy.nameOf(u.accountId));
+    const fix = (p) => (!p || !names.has(p.accountId) ? p : names.get(p.accountId) ? { ...p, displayName: names.get(p.accountId) } : { accountId: null, displayName: 'Former user' });
+    for (const item of items.filter((i) => idsIn(i).some((id) => names.has(id)))) {
+      const history = (item.history || []).map((h) => { const p = fix({ accountId: h.byId, displayName: h.by }); return { ...h, by: p.displayName, byId: p.accountId }; });
+      await store.set(keyOf(item.id), { ...item, rev: (item.rev || 0) + 1, owner: fix(item.owner), pending: item.pending ? { ...item.pending, by: fix(item.pending.by) } : null, history });
+    }
+    await store.set('people', Object.fromEntries(ids.filter((id) => names.get(id) !== null).map((id) => [id, names.has(id) ? at : checked[id] || at])));
+  }
+
   async function daily() {
+    if (privacy) try { await refreshPeople(); } catch (e) { console.error(`Could not refresh names: ${e.message}`); }
     let token = null;
     let pages = 0;
     do { const r = await scanPage({ token }); token = r.next; pages += 1; } while (token && pages < 40);

@@ -1,6 +1,6 @@
 import ResolverModule from '@forge/resolver';
 import { createService, UserError } from './service.js';
-import { store, makeJira, makeConfluence, whoAmI } from './adapters.js';
+import { store, makeJira, makeConfluence, privacy, whoAmI } from './adapters.js';
 
 // The bundler may hand back the CommonJS wrapper instead of the class.
 const Resolver = ResolverModule.default || ResolverModule;
@@ -27,7 +27,7 @@ CALLS.forEach((name) => definitions.define(name, async ({ payload, context }) =>
 export const resolver = definitions.getDefinitions();
 
 export async function daily() {
-  await createService({ store, jira: makeJira('app'), confluence: null, me: { accountId: null, displayName: 'Stopgap' } }).daily();
+  await createService({ store, jira: makeJira('app'), confluence: null, privacy, me: { accountId: null, displayName: 'Stopgap' } }).daily();
 }
 
 export async function listTemporaryChanges(payload) {

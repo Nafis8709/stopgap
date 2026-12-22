@@ -1,4 +1,4 @@
-import api, { route } from '@forge/api';
+import api, { route, privacy as forgePrivacy } from '@forge/api';
 import { kvs, WhereConditions } from '@forge/kvs';
 import { adfToText } from './engine/detect.js';
 
@@ -139,6 +139,13 @@ export function makeConfluence() {
     },
   };
 }
+
+export const privacy = {
+  report: (accounts) => forgePrivacy.reportPersonalData(accounts),
+  async nameOf(accountId) {
+    return (await call((p, o) => api.asApp().requestJira(p, o), route`/rest/api/3/user?accountId=${accountId}`)).displayName;
+  },
+};
 
 export async function whoAmI(accountId) {
   try { return person(await call((p, o) => api.asUser().requestJira(p, o), route`/rest/api/3/myself`)); } catch { return { accountId, displayName: 'Unknown user' }; }

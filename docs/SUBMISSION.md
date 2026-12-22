@@ -5,6 +5,18 @@
 
 Check every claim below against the deployed app before you submit.
 
+## Links to paste
+
+**Video:** https://youtu.be/utsAI9aWPxU
+
+**Installation link:**
+
+```
+https://developer.atlassian.com/console/install/bfa0e99a-e618-489f-8d84-3726313f9cba?signature=AYABeG0%2BHYdeVxtO%2Fk4NBGTq5fUAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBnE6NFW3OKv%2FMjcMs9lP0EAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOCPavY1rxt3KqbShwIBEIA7YfOFpCfr3jC3AAWsk3vcGISRJppzjFqibp4IeMiS4nNa7YECYrzTCQSFK2P0RGC%2BtpdrewCCNOEeXM4AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHLwl2ASsMgrSy%2FBGywKDxjAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMg25rwSUzSn34ZLHKAgEQgDtI%2BWdJDv5brei4ci8zApQ6ThRD0dMHsbvLsdAy1LAVjhDDCYpbWYDcVV9F5mRX5Zzhd2aLRPxTg9pRwQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAeEansp1eS%2F70EHTZyoCQjgAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy1ab07XG4lPLEg2zUCARCAOx7bE4wpEmdMbKxLEPnSPm4emhbCz9URHFcjYgemxVSiZNbVrug%2BxAD1mZ5sAdxLTFlB42DLyePqBKEwAgAAAAAMAAAQAAAAAAAAAAAAAAAAAA1zbsKVAT4oIdB7WxSMilz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKPiYjBarYDNDRrBNHdU1%2FkLyqvwazSpmor1LuF4BrcnqsM9TOG3Z8ojcgBeD0DAJ6SSWzn2FdmkPLFcHnLArHwsxc%3D&product=jira&product=confluence
+```
+
+**Privacy policy:** https://gist.github.com/Nafis8709/2cf890d55bdc03967a1e1d34e576cc88
+
 ## Tagline
 
 Every item on this screen was supposed to be temporary.
@@ -40,25 +52,37 @@ Industrial change-management software tracks the changes people declare. Stopgap
 
 **Limits**
 
-The combination rules are a starting point and have not been validated by a safety engineer. The scan reads English only. Stopgap flags items for people to check, and never says a plant is safe.
+The combination rules are a starting point and have not been validated by a safety engineer. The scan reads English only. The Rovo agent is built but has not been tested on a live site with Rovo. Stopgap flags items for people to check, and never says a plant is safe.
 
-## Video script (about 3 minutes)
+## Video narration
 
-Record a real Jira site, not the local preview. Use no music or logos you do not have permission to use.
+Recorded on a real Jira site with sample data. The voice is AI-generated.
 
-| Time | Show | Say |
-|---|---|---|
-| 0:00 | The plant map with the sample loaded | "Every item on this screen was supposed to be temporary." |
-| 0:10 | Stay on the map | "In 1974, an explosion at a plant in Flixborough killed 28 workers. A temporary pipe change had not been properly reviewed. Plants still rely on temporary fixes, and the record is often one line in a closed ticket." |
-| 0:35 | A closed sample ticket in Jira: "Control room noise complaint" | "This ticket is about noise. It is closed. But read the second sentence: someone silenced the pressure alarm on the reactor." |
-| 0:55 | Stopgap, Review tab | "Stopgap found it. It shows the exact words, and why it thinks the alarm is still off." |
-| 1:10 | Point at the red warning | "On its own, that may be fine. But another ticket says the pressure trip on the same reactor is bypassed. Together, there is no protection and no warning." |
-| 1:30 | Confirm it, then open Plant | "I confirm it, give it an owner and an end date, and the reactor turns critical." |
-| 1:50 | Register: approve the P-101 extension | "Temporary changes run out. More time needs a reason, and a second person." |
-| 2:10 | Mark the R-201 bypass as removed. The critical warning clears. | "When one is removed, someone records how it was checked, and the warning clears." |
-| 2:25 | Rovo: "What should I know before my shift?" | "Before a shift, I can just ask. It only uses tickets I am allowed to see." |
-| 2:45 | Setup: the rules | "Every warning comes from a rule you can read, and switch off. There is no black box." |
-| 2:55 | The map | "Stopgap. Find the temporary fixes nobody removed." |
+Every item on this screen was supposed to be temporary.
+
+In 1974, an explosion at a chemical plant in Flixborough, England, killed twenty-eight people. A temporary pipe change had not been properly reviewed. Plants still depend on temporary fixes, and often the only record is one line in a closed ticket.
+
+Here's one. This ticket is about noise in the control room, and it's closed. But look at the second sentence. Someone silenced the high pressure alarm on the reactor.
+
+Stopgap reads tickets like this in Jira, and finds the ones nobody is tracking. It shows the exact words it matched, and why it thinks the change is still in place.
+
+On its own, a silenced alarm might be fine for a week. But a different ticket says the pressure trip on the same reactor is bypassed. Together, that means no protection, and no warning.
+
+A person makes the call. I confirm it's still in place, with an owner and an end date.
+
+And on the plant map, the reactor turns critical. Two separate decisions, in two separate tickets, now side by side.
+
+Temporary changes run out. Asking for more time needs a reason, and a second person has to approve it.
+
+When a fix finally comes out, someone records how it was checked. The critical warning clears.
+
+The same information sits right on the Jira ticket, where people already work.
+
+Before each shift, the briefing puts the worst first, and it can be published to Confluence.
+
+Every warning comes from a rule you can read, and switch off. They're a starting point, for a plant's own safety engineers to review.
+
+Stopgap. Find the temporary fixes nobody removed.
 
 ## Sources for the claims
 
@@ -67,9 +91,10 @@ Record a real Jira site, not the local preview. Use no music or logos you do not
 
 ## Before you submit
 
-- [ ] The app is deployed to production, and the installation link works on a second, clean site
+- [x] The app is deployed to production, and the installation page opens
+- [ ] The installation link works on a second, clean site
 - [ ] All the judge steps in README.md work on that second site
-- [ ] The video is public on YouTube and under 5 minutes
+- [x] The video is public on YouTube and under 5 minutes
 - [ ] The category and bonus prize are selected
 - [ ] The Forge developer space has no billing notice that could stop the app in January
 - [ ] Submitted before Tuesday, December 22, 12:00 pm Pacific (20:00 UTC)

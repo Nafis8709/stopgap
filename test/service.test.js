@@ -163,6 +163,24 @@ test('owners are told once when a real item passes its end date', async () => {
   assert.equal(f.state.comments.filter((c) => c.text.includes('passed its end date')).length, 1);
 });
 
+test('a closed account is erased from every record, and a renamed one is updated', async () => {
+  const f = fakeBackend();
+  const [id] = await f.jira.create('OPS', [{ summary: 'Fix', description: 'Temporary hose fitted on P-900.' }]);
+  let answer = [];
+  const asked = [];
+  const privacy = { report: async (a) => { asked.push(...a); return answer; }, nameOf: async () => 'Priya Shah' };
+  const s = createService({ ...f, privacy, now: NOW });
+  await s.scanPage();
+  await s.confirm({ id, type: 'containment', equipment: 'P-900', owner, expiresAt: '2026-12-30' });
+  answer = [{ accountId: 'u2', status: 'updated' }, { accountId: 'u1', status: 'closed' }];
+  await s.daily();
+  assert.deepEqual(asked.map((a) => a.accountId).sort(), ['u1', 'u2']);
+  const kept = JSON.stringify([...f.data]);
+  assert.ok(!kept.includes('Alex Morgan') && !kept.includes('"u1"'));
+  assert.equal((await s.getState()).items[0].owner.displayName, 'Priya Shah');
+  await createService({ ...f, now: NOW, privacy: { report: async () => { throw new Error('down'); } } }).daily();
+});
+
 test('the Confluence page escapes ticket text', async () => {
   const { f, s } = await loaded();
   [...f.issues.values()][0].summary = '<script>alert(1)</script>';

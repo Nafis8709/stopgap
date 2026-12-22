@@ -13,9 +13,11 @@ Stopgap flags items for people to check. It never shows that a plant is safe, an
 
 ## Try it (for judges)
 
+[Watch the two-minute video](https://youtu.be/utsAI9aWPxU).
+
 You need to be a Jira admin on the test site, with one project that has no required custom fields.
 
-1. Open the installation link and install Stopgap on your Jira site.
+1. Open the [installation link](https://developer.atlassian.com/console/install/bfa0e99a-e618-489f-8d84-3726313f9cba?signature=AYABeG0%2BHYdeVxtO%2Fk4NBGTq5fUAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBnE6NFW3OKv%2FMjcMs9lP0EAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOCPavY1rxt3KqbShwIBEIA7YfOFpCfr3jC3AAWsk3vcGISRJppzjFqibp4IeMiS4nNa7YECYrzTCQSFK2P0RGC%2BtpdrewCCNOEeXM4AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHLwl2ASsMgrSy%2FBGywKDxjAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMg25rwSUzSn34ZLHKAgEQgDtI%2BWdJDv5brei4ci8zApQ6ThRD0dMHsbvLsdAy1LAVjhDDCYpbWYDcVV9F5mRX5Zzhd2aLRPxTg9pRwQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAeEansp1eS%2F70EHTZyoCQjgAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy1ab07XG4lPLEg2zUCARCAOx7bE4wpEmdMbKxLEPnSPm4emhbCz9URHFcjYgemxVSiZNbVrug%2BxAD1mZ5sAdxLTFlB42DLyePqBKEwAgAAAAAMAAAQAAAAAAAAAAAAAAAAAA1zbsKVAT4oIdB7WxSMilz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKPiYjBarYDNDRrBNHdU1%2FkLyqvwazSpmor1LuF4BrcnqsM9TOG3Z8ojcgBeD0DAJ6SSWzn2FdmkPLFcHnLArHwsxc%3D&product=jira&product=confluence) and install Stopgap on your Jira site.
 2. In Jira, open **Apps > Stopgap** and allow access when asked.
 3. Choose a project and select **Load sample plant**. This creates 12 tickets.
 4. Open **Review**. The first ticket, "Control room noise complaint", is a closed ticket that hides a silenced alarm.

@@ -84,5 +84,6 @@ permissions:
     - read:jira-work
     - write:jira-work
     - read:jira-user
+    - report:personal-data
     - read:space:confluence
     - write:page:confluence
